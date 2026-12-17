@@ -1,7 +1,6 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <cstdlib>
 
 using namespace std;
 
@@ -11,10 +10,8 @@ private:
     int currentPlayer;
 
     void display() const {
-        system("cls");
-
-        cout << "-- Tic Tac Toe -- CSIE@CGU\n";
-        cout << "Player 1 (X)  -  Player 2 (O)\n\n";
+        cout << "\n-- Tic Tac Toe -- CSIE@CGU\n";
+        cout << "Player 1 (X) - Player 2 (O)\n\n";
 
         for (int row = 0; row < 3; ++row) {
             cout << "       |       |\n";
@@ -36,7 +33,7 @@ private:
 
         while (true) {
             cout << "Player " << currentPlayer
-                 << ", 請輸入 [1-9] 的數字: ";
+                 << ", 請輸入 [1-9] 的數字: " << flush;
 
             if (!getline(cin, line)) {
                 return false;
@@ -46,11 +43,13 @@ private:
             int position;
             char extra;
 
+            // 檢查是否為整數，以及是否包含多餘字元。
             if (!(input >> position) || (input >> extra)) {
                 cout << "請重新輸入下一步\n";
                 continue;
             }
 
+            // 檢查輸入範圍。
             if (position < 1 || position > 9) {
                 cout << "請重新輸入下一步\n";
                 continue;
@@ -58,6 +57,7 @@ private:
 
             int index = position - 1;
 
+            // 檢查位置是否已被占用。
             if (board[index] == 'X' || board[index] == 'O') {
                 cout << "請重新輸入下一步\n";
                 continue;
@@ -111,21 +111,22 @@ public:
     }
 
     void play() {
-        while (true) {
-            display();
+        display();
 
+        while (true) {
             if (!inputMove()) {
+                cout << "\n輸入已結束。\n";
                 return;
             }
 
+            display();
+
             if (hasWinner()) {
-                display();
                 cout << "==>Player " << currentPlayer << " win!\n";
                 return;
             }
 
             if (isFull()) {
-                display();
                 cout << "==>Game draw!\n";
                 return;
             }
